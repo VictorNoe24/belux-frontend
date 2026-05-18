@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Belux Frontend
 
-## Getting Started
+Frontend en `Next.js 16` con `React 19`, `TypeScript`, `Tailwind CSS v4` y `Axios`.
 
-First, run the development server:
+## Requisitos
+
+- `Node.js` 20 o superior
+- `npm` o `pnpm`
+
+## Instalacion
+
+```bash
+npm install
+```
+
+Si prefieres `pnpm`:
+
+```bash
+pnpm install
+```
+
+## Variables de entorno
+
+Crea un archivo `.env.local` con la URL base de la API:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000
+```
+
+Esta variable es usada por:
+
+- `src/lib/api/public-api.ts`
+- `src/lib/api/private-api.ts`
+
+## Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Desarrollo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Inicia el servidor local:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev
+```
 
-## Learn More
+La aplicacion quedara disponible en `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura base
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/
+  layout.tsx
+  page.tsx
+  globals.css
+src/
+  lib/
+    api/
+      public-api.ts
+      private-api.ts
+    utils.ts
+public/
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API clients
 
-## Deploy on Vercel
+- `publicApi`: instancia de Axios para endpoints publicos.
+- `privateApi`: instancia de Axios que agrega el header `Authorization` usando el token guardado como `accessToken` en `localStorage`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estado actual
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+En este momento el proyecto sigue bastante cercano al scaffold inicial de Next.js, pero ya incluye la base para integrar llamadas HTTP centralizadas desde `src/lib/api`.
+
+## Verificacion
+
+Para validar que todo este bien:
+
+```bash
+npm run lint
+```
